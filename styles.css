@@ -1,0 +1,287 @@
+/* Unified Live Gift Draw & Goblet of Fire Stage Styles */
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Smooth cross-fade for Goblet background artworks */
+.stage-bg-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.03);
+}
+
+.stage-bg-layer.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Goblet eruption flash pulse */
+@keyframes gobletFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 30%) scale(0.4);
+  }
+  25% {
+    opacity: 0.92;
+    transform: translate(-50%, 10%) scale(1.25);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -25%) scale(1.85);
+  }
+}
+
+.goblet-flash {
+  position: absolute;
+  left: 50%;
+  bottom: 18%;
+  width: 560px;
+  height: 560px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(56, 189, 248, 0.65) 28%, rgba(33, 99, 232, 0.25) 58%, transparent 74%);
+  pointer-events: none;
+  opacity: 0;
+  filter: blur(8px);
+}
+
+.goblet-flash.is-bonus {
+  background: radial-gradient(circle, rgba(255, 252, 224, 0.95) 0%, rgba(229, 169, 48, 0.72) 30%, rgba(245, 158, 11, 0.25) 60%, transparent 75%);
+}
+
+.goblet-flash.animate {
+  animation: gobletFlash 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Parchment slip ejection animation from goblet mouth */
+@keyframes slipEject {
+  0% {
+    opacity: 0;
+    transform: translate(var(--eject-x, 0px), 260px) scale(0.22) rotate(var(--eject-rot-start, 0deg));
+    filter: brightness(1.7) blur(1px);
+  }
+  38% {
+    opacity: 1;
+    filter: brightness(1.25) blur(0);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(0, -14px) scale(1.04) rotate(calc(var(--final-rot, 0deg) * -0.4));
+    filter: brightness(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(0, 0) scale(var(--final-scale, 1)) rotate(var(--final-rot, 0deg));
+    filter: brightness(1);
+  }
+}
+
+.parchment-slip {
+  position: relative;
+  background: linear-gradient(170deg, #fff9e8 0%, #f7eccd 68%, #eedcb0 100%);
+  box-shadow:
+    0 20px 45px rgba(4, 10, 24, 0.55),
+    0 0 0 1px rgba(229, 169, 48, 0.55) inset,
+    0 0 28px rgba(56, 189, 248, 0.22);
+  transform: rotate(var(--final-rot, 0deg)) scale(var(--final-scale, 1));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease-out;
+}
+
+.parchment-slip:hover {
+  box-shadow:
+    0 24px 52px rgba(4, 10, 24, 0.65),
+    0 0 0 2px rgba(229, 169, 48, 0.85) inset,
+    0 0 36px rgba(229, 169, 48, 0.35);
+}
+
+.parchment-slip.is-ejecting {
+  opacity: 0;
+  animation: slipEject 880ms cubic-bezier(0.16, 1, 0.3, 1) var(--eject-delay, 0ms) forwards;
+}
+
+/* Bonus golden envelope glow */
+@keyframes bonusPulse {
+  0%, 100% {
+    box-shadow: 0 24px 60px rgba(10, 6, 0, 0.65), 0 0 36px rgba(229, 169, 48, 0.42);
+  }
+  50% {
+    box-shadow: 0 28px 72px rgba(10, 6, 0, 0.72), 0 0 64px rgba(255, 224, 130, 0.72);
+  }
+}
+
+.bonus-envelope {
+  animation: bonusPulse 2.4s ease-in-out infinite;
+}
+
+.bonus-envelope.is-ejecting {
+  opacity: 0;
+  animation:
+    slipEject 950ms cubic-bezier(0.16, 1, 0.3, 1) 120ms forwards,
+    bonusPulse 2.4s ease-in-out 1.1s infinite;
+}
+
+/* Gentle idle breathing glow for ready prompt */
+@keyframes idleFloat {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 18px 40px rgba(5, 12, 30, 0.55), 0 0 24px rgba(33, 99, 232, 0.25);
+  }
+  50% {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px rgba(5, 12, 30, 0.65), 0 0 40px rgba(56, 189, 248, 0.45);
+  }
+}
+
+.idle-prompt-pill {
+  animation: idleFloat 3s ease-in-out infinite;
+}
+
+/* Name reveal animation */
+@keyframes nameReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.name-reveal-anim {
+  animation: nameReveal 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Trail arc draw-in */
+@keyframes trailDraw {
+  from {
+    stroke-dashoffset: 600;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 0.88;
+  }
+}
+
+.trail-path.animate {
+  stroke-dasharray: 600;
+  animation: trailDraw 750ms ease-out forwards;
+}
+
+/* Spinning icon for manual refresh */
+@keyframes spinOnce {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-once {
+  animation: spinOnce 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Discreet toast entrance */
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-in {
+  animation: toastIn 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Compact subtle scrollbar for console tables */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(140, 152, 180, 0.38);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 152, 180, 0.58);
+}
+
+/* Floating view switcher pill */
+.view-switcher-pill {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Stage mode: hide switcher slightly until hover unless pinned */
+body.is-stage-view .view-switcher-wrap {
+  opacity: 0.22;
+  transition: opacity 220ms ease-out;
+}
+body.is-stage-view .view-switcher-wrap:hover,
+body.is-stage-view .view-switcher-wrap:focus-within {
+  opacity: 1;
+}
+body.is-stage-view.hud-hidden .view-switcher-wrap {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .stage-bg-layer,
+  .parchment-slip,
+  .bonus-envelope,
+  .idle-prompt-pill,
+  .goblet-flash,
+  .trail-path,
+  .name-reveal-anim,
+  .spin-once,
+  .toast-in {
+    animation: none !important;
+    transition: none !important;
+  }
+  .parchment-slip.is-ejecting,
+  .bonus-envelope.is-ejecting {
+    opacity: 1 !important;
+  }
+}
