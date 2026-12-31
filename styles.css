@@ -15,6 +15,44 @@
   display: none !important;
 }
 
+/* The cloud projector hides arena controls until staff authenticates. */
+#view-stage.cloud-stage-enabled:not(.is-stage-authenticated) > header,
+#view-stage.cloud-stage-enabled:not(.is-stage-authenticated) > main,
+#view-stage.cloud-stage-enabled:not(.is-stage-authenticated) > footer,
+#view-stage.cloud-stage-enabled:not(.is-stage-authenticated) > #stage-bonus-banner {
+  display: none !important;
+}
+
+#view-stage.is-stage-authenticated #cloud-stage {
+  flex: 0 0 auto;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#view-stage.is-stage-authenticated #cloud-stage > div:first-child,
+#view-stage.is-stage-authenticated #cloud-stage-status {
+  display: none !important;
+}
+
+#view-stage.is-stage-authenticated #cloud-stage-live {
+  padding-top: 0;
+}
+
+#view-stage.is-stage-authenticated #cloud-stage-result,
+#view-stage.is-stage-authenticated #stage-bonus-badge-btn,
+#view-stage.is-stage-authenticated .stage-batch-btn {
+  display: none !important;
+}
+
+#cloud-stage-result {
+  color: #302413;
+}
+
+#cloud-stage-result p,
+#cloud-stage-result h2 {
+  color: #302413;
+}
+
 html,
 body {
   margin: 0;
@@ -283,5 +321,28 @@ body.is-stage-view.hud-hidden .view-switcher-wrap {
   .parchment-slip.is-ejecting,
   .bonus-envelope.is-ejecting {
     opacity: 1 !important;
+  }
+}
+
+/* Keep the participant flow focused; organizers can open #console directly. */
+body.is-register-view .view-switcher-wrap { display: none; }
+
+/* While staff is not logged in on #stage, keep the unauthenticated arena hidden. */
+#view-stage:not(.is-stage-authenticated) > header,
+#view-stage:not(.is-stage-authenticated) > main,
+#view-stage:not(.is-stage-authenticated) > footer,
+#view-stage:not(.is-stage-authenticated) > #stage-bonus-banner { display: none !important; }
+
+/* Projector output must stay free of navigation controls. */
+body.is-stage-view .view-switcher-wrap { display: none; }
+@media (max-width: 767px) {
+  body:not(.is-stage-view):not(.is-register-view) .view-switcher-wrap {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    padding: 12px;
   }
 }
