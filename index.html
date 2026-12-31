@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบลงทะเบียนและสุ่มของขวัญ · ถ้วยอัคนี — งานเลี้ยงปีใหม่สาขา</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#2163E8',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#DBE1FF',
+            'on-primary-container': '#001849',
+            'primary-tint': '#EEF0FF',
+            'accent-gold': '#E5A930',
+            'on-accent-gold': '#271900',
+            'gold-container': '#FFEED8',
+            'on-gold-container': '#422C00',
+            'success': '#1E874B',
+            'on-success': '#FFFFFF',
+            'success-container': '#C3FFCE',
+            'on-success-container': '#00210D',
+            'warning-container': '#FFF4DA',
+            'on-warning-container': '#6E4A00',
+            'error': '#C6372E',
+            'on-error': '#FFFFFF',
+            'error-container': '#FFDAD5',
+            'on-error-container': '#410001',
+            'light-surface': '#EEF2F9',
+            'light-surface-card': '#FFFFFF',
+            'light-surface-subtle': '#F5F7FC',
+            'light-on-surface': '#0E1629',
+            'light-on-surface-muted': '#424654',
+            'light-outline': '#C3C6D7',
+            'light-outline-subtle': '#DFE2F3',
+            'dark-surface': '#0E1629',
+            'dark-surface-card': '#16223C',
+            'dark-surface-elevated': '#1E2D4D',
+            'dark-on-surface': '#F5F7FC',
+            'dark-on-surface-muted': '#B5C0D6',
+            'dark-outline': '#283044',
+            'dark-outline-subtle': '#3F465C',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '12px',
+            'md': '14px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          spacing: {
+            'xs': '4px',
+            'sm': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '24px',
+            '2xl': '32px',
+            '3xl': '48px',
+          },
+          fontFamily: {
+            'stage': ['"Noto Sans Thai"', 'sans-serif'],
+            'display': ['"Noto Sans Thai"', 'sans-serif'],
+            'headline': ['"Noto Sans Thai"', 'sans-serif'],
+            'title': ['"Noto Sans Thai"', 'sans-serif'],
+            'body': ['"Noto Sans Thai"', 'sans-serif'],
+            'label': ['"Noto Sans Thai"', 'sans-serif'],
+          },
+          fontSize: {
+            'stage-hero': ['72px', { lineHeight: '80px', letterSpacing: '-1.5px', fontWeight: '800' }],
+            'stage-hero-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'stage-number': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '800' }],
+            'stage-number-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '800' }],
+            'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+            'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '30px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '26px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+            'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', fontWeight: '600' }],
+            'label-sm': ['12px', { lineHeight: '14px', fontWeight: '600' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: MOBILE GIFT NUMBER VERIFICATION (#register)       -->
+  <!-- ========================================================= -->
+  <div id="view-register" class="min-h-screen bg-light-surface py-lg px-lg pb-24" hidden>
+    <div class="max-w-[420px] mx-auto flex flex-col gap-lg">
+      <header class="flex items-center gap-md py-sm">
+        <div class="w-10 h-10 rounded bg-primary-tint text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">redeem</span>
+        </div>
+        <div>
+          <p class="font-label text-label-sm text-light-on-surface-muted">งานปีใหม่สาขาวิศวกรรมคอมพิวเตอร์</p>
+          <h1 id="register-heading" class="font-headline text-headline-md text-light-on-surface">ลงทะเบียนเข้างาน</h1>
+        </div>
+      </header>
+      <p role="note" class="rounded-lg bg-warning-container px-lg py-md font-body text-body-md text-on-warning-container">ระบบทดสอบเชื่อม Supabase · กรุณาใช้ข้อมูลสมมติเท่านั้น</p>
+
+      <main>
+        <section id="cloud-root-setup" hidden class="flex flex-col gap-lg">
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">ตั้งรหัสสำหรับ staff</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-xs">ตั้งรหัสอย่างน้อย 8 ตัวอักษร และแจ้งเฉพาะทีมงานที่รับผิดชอบ</p>
+          </div>
+          <form id="cloud-root-setup-form" class="flex flex-col gap-lg">
+            <div class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
+              <label class="flex flex-col gap-sm"><span class="font-label text-label-lg text-light-on-surface">รหัส staff ใหม่</span><input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg focus:border-primary focus:ring-2 focus:ring-primary-container"></label>
+              <label class="flex flex-col gap-sm"><span class="font-label text-label-lg text-light-on-surface">ยืนยันรหัสอีกครั้ง</span><input name="confirm" type="password" minlength="8" maxlength="72" autocomplete="new-password" required class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg focus:border-primary focus:ring-2 focus:ring-primary-container"></label>
+            </div>
+            <p id="cloud-root-setup-error" hidden role="alert" class="px-lg py-md rounded-lg bg-error-container text-on-error-container font-label text-label-md"></p>
+            <button type="submit" class="w-full min-h-[52px] px-xl py-md rounded bg-primary text-on-primary font-label text-title-md shadow-md">ตั้งรหัส staff</button>
+          </form>
+          <div id="cloud-root-setup-success" hidden class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl text-center shadow-sm" role="status">
+            <span class="material-symbols-outlined text-headline-lg text-success" aria-hidden="true">check_circle</span>
+            <h3 class="font-title text-title-lg mt-sm">ตั้งรหัส staff สำเร็จ</h3>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-md">เข้าสู่แผงควบคุมด้วยรหัสที่เพิ่งตั้ง</p>
+            <button type="button" data-goto="console" class="w-full min-h-[52px] mt-lg rounded bg-primary text-on-primary font-label text-title-md">ไปแผงควบคุม staff</button>
+          </div>
+        </section>
+        <form id="register-form" class="flex flex-col gap-lg" novalidate>
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">ยินดีต้อนรับเข้างาน</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-xs">กรอกข้อมูลของคุณเพื่อลงทะเบียนเข้างาน</p>
+          </div>
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
+            <label for="reg-full-name" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">ชื่อ–นามสกุล</span>
+              <input id="reg-full-name" type="text" placeholder="เช่น สมชาย ใจดี" autocomplete="name" required
+                class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-container">
+            </label>
+            <label for="reg-name" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">ชื่อเล่น</span>
+              <input id="reg-name" type="text" placeholder="เช่น มิ้นต์" autocomplete="nickname" required
+                class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-container">
+            </label>
+            <label for="reg-group" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">ชั้นปี / กลุ่ม</span>
+              <select id="reg-group" required class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="">เลือกชั้นปี / กลุ่ม</option>
+                <option value="ปี 1">ปี 1</option>
+                <option value="ปี 2">ปี 2</option>
+                <option value="ปี 3">ปี 3</option>
+                <option value="ปี 4">ปี 4</option>
+                <option value="อาจารย์/บุคลากร">อาจารย์/บุคลากร</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </label>
+            <label for="reg-reference" id="reg-reference-wrap" hidden class="flex flex-col gap-sm">
+              <span id="reg-reference-label" class="font-label text-label-lg text-light-on-surface"></span>
+              <input id="reg-reference" type="text" autocomplete="off" maxlength="40"
+                class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface placeholder:text-light-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-container">
+              <span id="reg-reference-hint" class="font-body text-body-md text-light-on-surface-muted"></span>
+            </label>
+          </section>
+          <div id="reg-form-error" hidden role="alert" class="px-lg py-md rounded-lg bg-error-container text-on-error-container font-label text-label-md">
+            <span id="reg-form-error-text"></span>
+          </div>
+          <button id="reg-submit-btn" type="submit" class="w-full min-h-[52px] px-xl py-md rounded bg-primary text-on-primary font-label text-title-md shadow-md hover:opacity-95">
+            <span id="reg-submit-label">ลงทะเบียนเข้างาน</span>
+          </button>
+          <p class="text-center font-body text-body-md text-light-on-surface-muted">หากไม่แน่ใจ สอบถามสตาฟได้เลย</p>
+        </form>
+
+        <section id="attendance-receipt" hidden class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl text-center shadow-md" aria-live="polite">
+          <span class="material-symbols-outlined text-headline-lg text-success" aria-hidden="true">check_circle</span>
+          <h2 class="font-title text-title-lg text-light-on-surface mt-sm">ลงทะเบียนเข้างานสำเร็จ</h2>
+          <p id="attendee-name" class="font-title text-title-md text-light-on-surface mt-md"></p>
+          <p id="attendee-number" class="font-title text-title-lg text-primary"></p>
+          <p id="attendee-group" class="font-body text-body-md text-light-on-surface-muted"></p>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-md">เรียบร้อยแล้ว สนุกกับงานได้เลย!</p>
+          <div class="border-t border-light-outline-subtle mt-lg pt-lg">
+            <p class="font-body text-body-md text-light-on-surface-muted">ต้องการร่วมแลกของขวัญ? นำของไปให้ staff แล้วรับหมายเลขก่อนลงทะเบียน</p>
+            <button id="start-gift-btn" type="button" class="w-full min-h-[52px] mt-md px-lg py-md rounded bg-primary text-on-primary font-label text-label-lg">มีของขวัญมาแลก</button>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-sm">หากไม่มีของขวัญ ไม่ต้องทำขั้นตอนต่อ</p>
+          </div>
+        </section>
+
+        <form id="gift-form" hidden class="flex flex-col gap-lg" novalidate>
+          <div>
+            <h2 class="font-title text-title-lg text-light-on-surface">นำของขวัญไปที่จุดรับ</h2>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-xs">1. ส่งของให้ staff และรับหมายเลข<br>2. กรอกหมายเลขด้านล่าง<br>3. เก็บหมายเลขไว้และรอ staff เรียกตามคิว</p>
+          </div>
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
+            <label for="reg-gift-number" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">หมายเลขที่ได้รับจาก staff</span>
+              <input id="reg-gift-number" type="text" inputmode="numeric" maxlength="3" placeholder="เช่น 042" autocomplete="off" aria-describedby="reg-num-feedback-text"
+                class="w-full text-center font-display text-display-lg-mobile tabular-nums text-light-on-surface bg-light-surface-subtle border-2 border-primary rounded-lg py-md px-lg focus:outline-none focus:ring-2 focus:ring-primary-container">
+            </label>
+            <div id="reg-num-feedback" class="font-body text-body-md text-light-on-surface-muted" aria-live="polite">
+              <span id="reg-num-feedback-text">กรอกเลข 1–3 หลักที่ staff แจ้ง หากยังไม่ได้รับเลขให้ติดต่อ staff</span>
+            </div>
+            <label for="gift-claim-code" class="flex flex-col gap-sm">
+              <span class="font-label text-label-lg text-light-on-surface">รหัสลงทะเบียน 4 หลักจาก staff</span>
+              <input id="gift-claim-code" type="text" inputmode="numeric" minlength="4" maxlength="4" autocomplete="off" spellcheck="false" placeholder="กรอกรหัส 4 หลัก" required
+                class="w-full rounded-sm border border-light-outline bg-light-surface-card px-lg py-md font-body text-body-lg text-light-on-surface focus:border-primary focus:ring-2 focus:ring-primary-container">
+              <span class="font-body text-body-md text-light-on-surface-muted">ใช้รหัสเดียวกันสำหรับผู้ร่วมแลกของขวัญในงาน</span>
+            </label>
+            <label class="flex items-start gap-sm font-body text-body-md text-light-on-surface">
+              <input id="gift-confirm-check" type="checkbox" class="mt-xs" required>
+              <span>ฉันส่งของขวัญให้ staff และได้รับหมายเลขแล้ว</span>
+            </label>
+          </section>
+          <div id="gift-form-error" hidden role="alert" class="px-lg py-md rounded-lg bg-error-container text-on-error-container font-label text-label-md"></div>
+          <button type="submit" class="w-full min-h-[52px] px-xl py-md rounded bg-primary text-on-primary font-label text-title-md shadow-md">ยืนยันเข้าร่วมแลกของขวัญ</button>
+          <button id="gift-back-btn" type="button" class="w-full py-sm text-light-on-surface-muted font-label text-label-md">กลับไปหน้าลงทะเบียนสำเร็จ</button>
+        </form>
+
+        <section id="reg-receipt-card" hidden aria-live="polite" class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl text-center shadow-md">
+          <span class="material-symbols-outlined text-headline-lg text-success" aria-hidden="true">check_circle</span>
+          <h2 id="gift-receipt-title" class="font-title text-title-lg text-light-on-surface mt-sm">ลงทะเบียนแลกของขวัญสำเร็จ</h2>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-md">หมายเลขของขวัญของคุณ</p>
+          <p id="receipt-number" class="font-display text-display-lg-mobile text-primary tabular-nums my-md" style="font-size: clamp(5rem, 25vw, 7rem); line-height: 1"></p>
+          <p id="receipt-name" class="font-title text-title-md text-light-on-surface"></p>
+          <p id="receipt-group" class="font-body text-body-md text-light-on-surface-muted"></p>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-md">เก็บหรือถ่ายภาพหมายเลขนี้ไว้ แล้วรอฟัง staff เรียกตามคิวบนจอเวที<br>เมื่อถึงคิว ให้นำหมายเลขไปที่จุดรับของขวัญ</p>
+          <p id="gift-receipt-status" class="font-body text-body-md text-light-on-surface-muted mt-md">บันทึกข้อมูลแลกของขวัญเข้าระบบทดสอบแล้ว</p>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-lg">ข้อมูลไม่ถูกต้อง? แจ้งสตาฟได้เลย</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: ORGANIZER LIVE CONSOLE (#console)                 -->
+  <!-- ========================================================= -->
+  <div id="view-console" class="min-h-screen flex flex-col bg-light-surface pb-24" hidden>
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-card/95 backdrop-blur border-b border-light-outline-subtle px-xl lg:px-2xl py-md">
+      <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-md">
+        <div class="flex flex-wrap items-center gap-md">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings:'FILL' 1;">redeem</span>
+            </div>
+            <h1 class="font-title text-title-lg text-light-on-surface" data-i18n="console_title">
+              ระบบสุ่มของขวัญ · Live Console
+            </h1>
+          </div>
+
+          <!-- Live Sync Status Pill -->
+          <div id="demo-sync-badge" class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-success-container text-on-success-container">
+            <span class="w-2 h-2 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+            <span id="console-sync-text" class="font-label text-label-md tabular-nums">
+              Real-time Sync ปกติ · อัปเดตเมื่อ 0 วิที่แล้ว
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm">
+
+          <!-- Manual Refresh Button -->
+          <button id="console-refresh-btn" type="button"
+            class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-card text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-subtle">
+            <span id="console-refresh-icon" class="material-symbols-outlined text-title-md">refresh</span>
+            <span data-i18n="btn_refresh">รีเฟรชทันที</span>
+          </button>
+
+          <!-- Open Projector Stage (new tab for dual-screen) -->
+          <button id="console-open-stage-btn" type="button"
+            class="inline-flex items-center justify-center gap-xs px-lg py-sm rounded bg-dark-surface text-dark-on-surface font-label text-label-lg hover:bg-dark-surface-card shadow-sm">
+            <span class="material-symbols-outlined text-title-md">cast</span>
+            <span data-i18n="btn_open_stage">เปิดหน้าจอโปรเจกเตอร์</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="cloud-console" class="flex-1 max-w-[1440px] w-full mx-auto px-xl lg:px-2xl py-xl flex flex-col gap-xl">
+      <section id="cloud-login-panel" class="w-full max-w-[480px] bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm">
+        <h2 class="font-title text-title-lg">เข้าสู่ระบบ staff</h2>
+        <p class="font-body text-body-md text-light-on-surface-muted mt-sm">ใช้รหัสร่วมของทีมงานเพื่อจัดการกิจกรรมทดสอบ</p>
+        <form id="cloud-login-form" class="flex flex-col gap-md mt-lg">
+          <label class="font-label text-label-lg">รหัส staff<input name="password" type="password" autocomplete="current-password" required class="w-full mt-sm rounded-sm border border-light-outline px-lg py-md font-body"></label>
+          <button type="submit" class="min-h-[52px] rounded bg-primary text-on-primary font-label text-title-md">เข้าสู่ระบบ</button>
+        </form>
+      </section>
+      <p id="cloud-console-message" role="status" aria-live="polite" class="font-body text-body-md text-on-warning-container"></p>
+      <section id="cloud-workspace" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        <div class="lg:col-span-12"><button id="cloud-export" type="button" class="min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label">ส่งออก CSV สำรอง</button><p class="font-body text-body-md text-light-on-surface-muted mt-sm">รวมรายชื่อ คิวของขวัญ และผลทุกกิจกรรม ข้อมูลอาจเปลี่ยนระหว่างส่งออก</p></div>
+        <div class="lg:col-span-7 flex flex-col gap-lg">
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm"><h2 class="font-title text-title-lg">ผู้ลงทะเบียนเข้างานทั้งหมด</h2><p id="cloud-attendee-count" class="font-body text-body-md text-light-on-surface-muted mt-sm"></p><div id="cloud-attendees" class="mt-md flex flex-col gap-sm"></div></section>
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm">
+            <div class="flex justify-between items-center gap-md"><h2 class="font-title text-title-lg">รับของขวัญเข้าระบบ</h2><button id="cloud-logout" type="button" class="font-label text-label-md text-primary">ออกจากระบบ</button></div>
+            <p class="font-body text-body-md text-light-on-surface-muted mt-sm">ติดหมายเลขบนของและมอบรหัสลงทะเบียนให้ผู้เข้าร่วม</p>
+            <form id="cloud-pin-form" class="flex flex-col gap-sm mt-lg"><label class="font-label text-label-lg">ตั้งรหัสลงทะเบียน 4 หลักของงาน<input name="code" type="password" inputmode="numeric" pattern="[0-9]{4}" minlength="4" maxlength="4" required autocomplete="new-password" class="w-full mt-sm rounded-sm border border-light-outline px-lg py-md font-body"></label><button type="submit" class="min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label">ตั้งรหัสงาน</button><p class="font-body text-body-md text-light-on-surface-muted">ตั้งรหัสก่อนรับลงทะเบียน และแจ้งรหัสนี้แก่ผู้ร่วมแลกของขวัญ</p></form>
+            <form id="cloud-gift-form" class="flex flex-col gap-md mt-lg">
+              <label class="font-label text-label-lg">หมายเลขของขวัญ<input name="number" maxlength="20" required placeholder="เช่น 042" class="w-full mt-sm rounded-sm border border-light-outline px-lg py-md font-body"></label>
+              <label class="flex items-center gap-sm font-body text-body-md"><input name="spare" type="checkbox"> เป็นของสำรองจากผู้จัด</label>
+              <button type="submit" class="min-h-[48px] rounded bg-primary text-on-primary font-label text-label-lg">บันทึกรับของ</button>
+            </form>
+          </section>
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm"><div class="flex justify-between items-center gap-md"><h2 class="font-title text-title-lg">ของขวัญในระบบ</h2><button id="cloud-refresh" type="button" class="font-label text-label-md text-primary">รีเฟรช</button></div><p id="cloud-summary" class="font-body text-body-md text-light-on-surface-muted mt-md"></p><div id="cloud-gifts" class="mt-md flex flex-col gap-sm"></div></section>
+        </div>
+        <aside class="lg:col-span-5 flex flex-col gap-lg">
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm">
+            <h2 class="font-title text-title-lg">กิจกรรมและรางวัล</h2>
+            <form id="activity-create" class="flex flex-col gap-sm mt-md">
+              <label>ชื่อกิจกรรม<input name="name" required maxlength="100" class="w-full rounded-sm border border-light-outline px-lg py-md"></label>
+              <label>ประเภท<select name="kind" class="w-full rounded-sm border border-light-outline px-lg py-md"><option value="activity">กิจกรรม</option><option value="prize">รางวัล</option></select></label>
+              <label><input name="allow_repeat" type="checkbox"> อนุญาตให้สุ่มคนเดิมซ้ำในกิจกรรมนี้</label>
+              <button class="min-h-[44px] rounded bg-primary text-on-primary">สร้างกิจกรรม</button>
+            </form>
+            <label class="block mt-lg">เลือกกิจกรรม<select id="activity-select" class="w-full rounded-sm border border-light-outline px-lg py-md"><option value="">เลือกกิจกรรม</option></select></label>
+            <div id="activity-controls" hidden class="mt-md flex flex-col gap-sm">
+              <label><input id="activity-repeat" type="checkbox"> อนุญาตให้สุ่มซ้ำ</label>
+              <label id="activity-prize-label" hidden>ชื่อรางวัล<input id="activity-prize" maxlength="200" class="w-full rounded-sm border border-light-outline px-lg py-md"></label>
+              <button id="activity-draw" type="button" class="min-h-[48px] rounded bg-primary text-on-primary">สุ่มผู้เข้าร่วม 1 คน</button>
+              <h3 class="font-title text-title-md">สิทธิ์ผู้เข้าร่วม</h3><div id="activity-attendees" class="flex flex-col gap-sm"></div>
+              <h3 class="font-title text-title-md">ประวัติการสุ่ม</h3><div id="activity-results" class="flex flex-col gap-sm"></div>
+            </div>
+          </section>
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm"><h2 class="font-title text-title-lg">แผงควบคุมการสุ่มของขวัญ</h2><p class="font-body text-body-md text-light-on-surface-muted mt-sm">สุ่มผู้รับและของที่ไม่ใช่ของตนเอง ครั้งละ 1 คน</p><button id="cloud-draw" type="button" class="w-full min-h-[52px] mt-lg rounded bg-primary text-on-primary font-label text-title-md">สุ่มผู้รับและของขวัญ</button></section>
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl shadow-sm"><h2 class="font-title text-title-lg">คิวส่งมอบของขวัญ</h2><div id="cloud-queue" class="mt-md flex flex-col gap-md"></div></section>
+        </aside>
+      </section>
+    </main>
+    <main id="console-demo" hidden class="flex-1 max-w-[1440px] w-full mx-auto px-xl lg:px-2xl py-xl flex flex-col gap-xl">
+
+      <!-- Top KPI Summary Strip -->
+      <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-lg shadow-sm mb-lg" aria-label="รายชื่อผู้เข้าร่วมงานทั้งหมด">
+        <h2 class="font-title text-title-lg text-light-on-surface">ผู้ลงทะเบียนเข้างานทั้งหมด <span id="attendee-count"></span></h2>
+        <p class="font-body text-body-md text-light-on-surface-muted">รวมผู้ที่ไม่ได้แลกของขวัญ · ข้อมูลตัวอย่างในเบราว์เซอร์นี้</p>
+        <ul id="attendee-list" class="mt-md flex flex-col gap-sm"></ul>
+      </section>
+
+      <section aria-label="สรุปสถานะการลงทะเบียนและสุ่ม" class="grid grid-cols-2 lg:grid-cols-4 gap-lg items-stretch">
+        <!-- KPI 1 -->
+        <article class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-lg flex flex-col justify-between gap-sm shadow-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-light-on-surface-muted">ลงทะเบียนแลกของขวัญแล้ว</span>
+            <span id="kpi-new-badge" class="inline-flex items-center px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm tabular-nums">
+              +0 ใหม่
+            </span>
+          </div>
+          <p id="kpi-total" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0 คน</p>
+        </article>
+
+        <!-- KPI 2 -->
+        <article class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-lg flex flex-col justify-between gap-sm shadow-sm">
+          <span class="font-label text-label-lg text-light-on-surface-muted">รอสุ่มในระบบ</span>
+          <p id="kpi-waiting" class="font-headline text-headline-lg text-primary tabular-nums">0 หมายเลข</p>
+        </article>
+
+        <!-- KPI 3 -->
+        <article class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-lg flex flex-col justify-between gap-sm shadow-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-light-on-surface-muted">สุ่มจับแล้ว</span>
+            <span id="kpi-progress-pct" class="font-label text-label-md text-light-on-surface-muted tabular-nums">0%</span>
+          </div>
+          <div class="flex flex-col gap-sm">
+            <p id="kpi-drawn" class="font-headline text-headline-lg text-light-on-surface tabular-nums">0 หมายเลข</p>
+            <div class="w-full h-1.5 rounded-full bg-light-surface overflow-hidden">
+              <div id="kpi-progress-bar" class="h-full rounded-full bg-success transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- KPI 4 (Clickable filter to duplicates) -->
+        <button id="kpi-dup-btn" type="button" class="text-left bg-warning-container border border-accent-gold rounded-lg p-lg flex flex-col justify-between gap-sm shadow-sm hover:opacity-95">
+          <div class="flex items-center justify-between gap-sm w-full">
+            <span class="font-label text-label-lg text-on-warning-container">ต้องตรวจสอบ (ซ้ำ/แก้ไข)</span>
+            <span class="material-symbols-outlined text-title-md text-on-warning-container">warning</span>
+          </div>
+          <p id="kpi-duplicates" class="font-headline text-headline-lg text-on-warning-container tabular-nums">0 รายการ</p>
+        </button>
+      </section>
+
+      <!-- Main 2-Column Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+
+        <!-- Left Column (7 cols) — Real-time Participant Registry -->
+        <section class="lg:col-span-7 bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 class="font-title text-title-lg text-light-on-surface">
+                รายชื่อผู้ร่วมแลกของขวัญ
+              </h2>
+              <span class="font-body text-body-md text-light-on-surface-muted">ข้อมูลตัวอย่างสำหรับทดสอบการเชื่อมโยงระบบ · สามารถเพิ่ม/แก้ไข/ลบได้ทันที</span>
+            </div>
+            <div class="flex items-center gap-sm">
+              <button id="btn-simulate-entry" type="button"
+                class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-primary-tint text-on-primary-container font-label text-label-md hover:opacity-90">
+                <span class="material-symbols-outlined text-title-md">person_add</span>
+                <span>จำลองส่งรายชื่อ +1</span>
+              </button>
+              <span id="registry-count-label" class="font-label text-label-md text-light-on-surface-muted tabular-nums">
+                แสดง 0 จาก 0
+              </span>
+            </div>
+          </div>
+
+          <!-- Live Arrival Alert Banner -->
+          <div id="live-arrival-banner" hidden class="flex items-center justify-between gap-md px-lg py-sm rounded bg-primary-tint border border-primary-container toast-in">
+            <div class="flex items-center gap-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-success animate-pulse"></span>
+              <span id="live-arrival-text" class="font-label text-label-lg text-on-primary-container tabular-nums">
+                มีผู้ส่งรายชื่อเข้ามาใหม่ 0 คน
+              </span>
+            </div>
+            <button id="live-arrival-view-btn" type="button" class="font-label text-label-md text-primary hover:underline">
+              ดูรายชื่อล่าสุด
+            </button>
+          </div>
+
+          <!-- Search & Filter Chips -->
+          <div class="flex flex-wrap items-center justify-between gap-md">
+            <div class="relative flex items-center flex-1 min-w-[220px]">
+              <span aria-hidden="true" class="material-symbols-outlined absolute left-md text-light-on-surface-muted text-title-md">search</span>
+              <input id="registry-search" type="search" placeholder="ค้นหาชื่อ หมายเลข หรือหมายเหตุ..."
+                class="w-full rounded-sm border border-light-outline bg-light-surface-card pl-3xl pr-lg py-sm font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary-container">
+            </div>
+
+            <div class="flex flex-wrap items-center gap-xs" id="registry-filters">
+              <button type="button" data-filter="all" class="filter-chip px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md">ทั้งหมด</button>
+              <button type="button" data-filter="new" class="filter-chip px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-md hover:bg-light-surface">เข้าใหม่</button>
+              <button type="button" data-filter="waiting" class="filter-chip px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-md hover:bg-light-surface">รอสุ่ม</button>
+              <button type="button" data-filter="drawn" class="filter-chip px-md py-xs rounded-full bg-light-surface-subtle text-light-on-surface-muted font-label text-label-md hover:bg-light-surface">สุ่มแล้ว</button>
+              <button type="button" data-filter="duplicate" class="filter-chip px-md py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">เลขซ้ำ</button>
+            </div>
+          </div>
+
+          <!-- Clean Data Table -->
+          <div class="w-full border border-light-outline-subtle rounded-lg overflow-x-auto max-h-[540px] thin-scroll">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead class="sticky top-0 bg-light-surface-subtle border-b border-light-outline-subtle z-10">
+                <tr>
+                  <th scope="col" class="px-md py-md text-light-on-surface-muted font-label text-label-md">หมายเลข</th>
+                  <th scope="col" class="px-md py-md text-light-on-surface-muted font-label text-label-md">ชื่อผู้เข้าร่วม</th>
+                  <th scope="col" class="px-md py-md text-light-on-surface-muted font-label text-label-md">ชั้นปี / กลุ่ม</th>
+                  <th scope="col" class="px-md py-md text-light-on-surface-muted font-label text-label-md">เวลาที่ส่ง</th>
+                  <th scope="col" class="px-md py-md text-light-on-surface-muted font-label text-label-md">สถานะ</th>
+                  <th scope="col" class="px-md py-md text-right text-light-on-surface-muted font-label text-label-md">การจัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="registry-tbody" class="divide-y divide-light-outline-subtle"></tbody>
+            </table>
+          </div>
+
+          <!-- Utility Footer -->
+          <div class="flex flex-wrap items-center justify-between gap-sm pt-xs text-light-on-surface-muted">
+            <button type="button" data-goto="register" class="inline-flex items-center gap-xs font-label text-label-md text-primary hover:underline">
+              <span class="material-symbols-outlined text-title-md">qr_code_2</span>
+              <span>ไปหน้าลงทะเบียนผู้เข้าร่วม</span>
+            </button>
+            <button id="btn-reset-demo" type="button" class="inline-flex items-center gap-xs font-label text-label-md text-light-on-surface-muted hover:text-error">
+              <span class="material-symbols-outlined text-title-md">restart_alt</span>
+              <span>รีเซ็ตข้อมูลตัวอย่างทั้งหมด</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Right Column (5 cols) — Draw Control Panel & Ordered Gift Queue -->
+        <aside class="lg:col-span-5 flex flex-col gap-lg">
+
+          <!-- Draw Control Settings Card -->
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
+            <h2 class="font-title text-title-lg text-light-on-surface">
+              แผงควบคุมการสุ่มของขวัญ
+            </h2>
+
+            <!-- Draw Batch Size Selector: 1 / 3 / 5 -->
+            <div class="flex flex-wrap items-center justify-between gap-md">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface">จำนวนสุ่มต่อรอบ</span>
+                <span class="font-body text-body-md text-light-on-surface-muted">เลือกพ่นรายชื่อพร้อมกันทีละ 1, 3 หรือ 5</span>
+              </div>
+              <div class="inline-flex items-center rounded-full bg-light-surface-subtle border border-light-outline-subtle p-xs" role="group" aria-label="จำนวนสุ่มต่อรอบ" id="batch-size-group">
+                <button type="button" data-batch="1" class="batch-btn px-md py-xs rounded-full text-light-on-surface-muted font-label text-label-md transition-colors">1 คน</button>
+                <button type="button" data-batch="3" class="batch-btn px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-md transition-colors">3 คน</button>
+                <button type="button" data-batch="5" class="batch-btn px-md py-xs rounded-full text-light-on-surface-muted font-label text-label-md transition-colors">5 คน</button>
+              </div>
+            </div>
+
+            <!-- Name Visibility Toggle for Projector Stage -->
+            <div class="flex flex-col gap-sm pt-md border-t border-light-outline-subtle">
+              <div class="flex items-center justify-between gap-md">
+                <div class="flex items-center gap-sm">
+                  <span id="toggle-name-icon" class="material-symbols-outlined text-title-lg text-primary">visibility</span>
+                  <div class="flex flex-col">
+                    <span class="font-label text-label-lg text-light-on-surface">แสดงชื่อผู้เข้าร่วมบนจอเวที</span>
+                    <span id="toggle-name-desc" class="font-body text-body-md text-light-on-surface-muted">บนจอตอนนี้: แสดงหมายเลข + ลำดับแจก + ชื่อ</span>
+                  </div>
+                </div>
+                <button id="toggle-show-names" type="button" role="switch" aria-checked="true" aria-label="สลับเปิดปิดการแสดงชื่อบนจอเวที"
+                  class="w-12 h-7 rounded-full bg-primary p-xs flex items-center justify-end transition-colors shrink-0">
+                  <span class="w-5 h-5 rounded-full bg-light-surface-card shadow-sm"></span>
+                </button>
+              </div>
+
+              <div class="flex items-center gap-xs">
+                <button id="btn-hide-all-names" type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-xs px-sm py-xs rounded-sm bg-light-surface-subtle text-light-on-surface-muted border border-light-outline-subtle font-label text-label-sm hover:bg-light-surface">
+                  <span class="material-symbols-outlined text-label-lg">visibility_off</span>
+                  <span>ซ่อนชื่อทั้งหมด (ลุ้นหมายเลข)</span>
+                </button>
+                <button id="btn-show-all-names" type="button"
+                  class="flex-1 inline-flex items-center justify-center gap-xs px-sm py-xs rounded-sm bg-light-surface-subtle text-light-on-surface-muted border border-light-outline-subtle font-label text-label-sm hover:bg-light-surface">
+                  <span class="material-symbols-outlined text-label-lg">visibility</span>
+                  <span>เปิดชื่อทั้งหมด</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- No Duplicate Mode Toggle -->
+            <div class="flex items-center justify-between gap-md pt-md border-t border-light-outline-subtle">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-light-on-surface">โหมดไม่สุ่มหมายเลขซ้ำ</span>
+                <span class="font-body text-body-md text-light-on-surface-muted">ตัดหมายเลขที่ออกแล้วออกจากระบบอัตโนมัติ</span>
+              </div>
+              <button id="toggle-no-dup" type="button" role="switch" aria-checked="true" aria-label="เปิดโหมดไม่สุ่มหมายเลขซ้ำ"
+                class="w-12 h-7 rounded-full bg-success p-xs flex items-center justify-end transition-colors shrink-0">
+                <span class="w-5 h-5 rounded-full bg-light-surface-card shadow-sm"></span>
+              </button>
+            </div>
+
+            <!-- Special Bonus Round Counter -->
+            <div class="flex flex-col gap-sm pt-md border-t border-light-outline-subtle">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="font-label text-label-lg text-light-on-surface">ซองเงินรางวัลพิเศษทุก 10 รอบ</span>
+                <span id="bonus-countdown-pill" class="font-label text-label-md px-sm py-xs rounded-full bg-gold-container text-on-gold-container tabular-nums">
+                  อีก 3 รอบ
+                </span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface overflow-hidden">
+                <div id="bonus-progress-bar" class="h-full rounded-full bg-accent-gold transition-all duration-300" style="width:70%"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Primary Draw Action Card -->
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-lg shadow-sm">
+            <div class="flex items-center justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span class="font-label text-label-md text-primary">สถานะรอบปัจจุบัน</span>
+                <h3 id="console-round-heading" class="font-headline text-headline-md text-light-on-surface tabular-nums">
+                  พร้อมสุ่มรอบที่ 1
+                </h3>
+              </div>
+              <span class="material-symbols-outlined text-headline-lg text-primary" style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+            </div>
+
+            <div class="flex flex-col gap-sm">
+              <button id="btn-draw-now" type="button"
+                class="w-full min-h-[54px] inline-flex items-center justify-center gap-sm px-xl py-md rounded bg-primary text-on-primary font-label text-title-md hover:opacity-95 active:scale-[0.99] shadow-md">
+                <span class="material-symbols-outlined text-title-lg" style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+                <span id="btn-draw-now-label">จุดเปลวไฟสุ่ม 3 รายชื่อ</span>
+              </button>
+
+              <div class="grid grid-cols-2 gap-sm">
+                <button id="btn-draw-bonus" type="button"
+                  class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-accent-gold text-on-accent-gold font-label text-label-lg hover:opacity-95 shadow-sm">
+                  <span class="material-symbols-outlined text-title-md" style="font-variation-settings:'FILL' 1;">payments</span>
+                  <span>รอบพิเศษ (ทอง)</span>
+                </button>
+                <button id="btn-stage-idle" type="button"
+                  class="inline-flex items-center justify-center gap-xs px-md py-sm rounded bg-light-surface-card text-light-on-surface border border-light-outline font-label text-label-lg hover:bg-light-surface-subtle">
+                  <span class="material-symbols-outlined text-title-md">hourglass_empty</span>
+                  <span>พักหน้าจอ (Idle)</span>
+                </button>
+              </div>
+
+              <button id="btn-undo-draw" type="button"
+                class="self-end inline-flex items-center gap-xs px-md py-xs text-light-on-surface-muted font-label text-label-md hover:text-light-on-surface disabled:opacity-40">
+                <span class="material-symbols-outlined text-title-md">undo</span>
+                <span>ย้อนกลับรอบล่าสุด (Undo)</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Ordered Gift Distribution Queue -->
+          <section class="bg-light-surface-card border border-light-outline-subtle rounded-lg p-xl flex flex-col gap-md shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-sm">
+              <div class="flex flex-col">
+                <h3 class="font-title text-title-md text-light-on-surface">คิวแจกของขวัญเรียงตามลำดับ</h3>
+                <span id="queue-summary-label" class="font-label text-label-sm text-light-on-surface-muted tabular-nums">ทั้งหมด 0 คิว</span>
+              </div>
+              <div class="flex items-center gap-xs">
+                <button id="btn-queue-sort" type="button"
+                  class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-surface-subtle text-light-on-surface-muted border border-light-outline-subtle font-label text-label-sm hover:bg-light-surface">
+                  <span class="material-symbols-outlined text-label-lg">swap_vert</span>
+                  <span id="queue-sort-label">ล่าสุดก่อน</span>
+                </button>
+                <button id="btn-export-csv" type="button"
+                  class="inline-flex items-center gap-xs px-sm py-xs rounded-sm bg-light-surface-subtle text-light-on-surface-muted border border-light-outline-subtle font-label text-label-sm hover:bg-light-surface">
+                  <span class="material-symbols-outlined text-label-lg">download</span>
+                  <span>CSV</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="queue-list" class="flex flex-col divide-y divide-light-outline-subtle max-h-[360px] overflow-y-auto thin-scroll"></div>
+          </section>
+
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- VIEW 3: GOBLET OF FIRE PROJECTOR STAGE (#stage)           -->
+  <!-- ========================================================= -->
+  <div id="view-stage" class="cloud-stage-enabled dark relative min-h-screen w-full overflow-hidden flex flex-col justify-between bg-dark-surface text-dark-on-surface select-none" hidden>
+    <section id="cloud-stage" class="relative z-20 flex-1 flex flex-col items-center px-lg py-xl">
+      <div class="w-full flex justify-center"><h1 class="px-lg py-sm rounded-full bg-dark-surface-card/85 border border-dark-outline-subtle font-title text-title-md">งานเลี้ยงปีใหม่สาขา · จอเวที</h1></div>
+      <div id="cloud-stage-login" class="w-full max-w-[420px] mt-xl p-xl rounded-lg bg-dark-surface-card/95 border border-dark-outline-subtle shadow-2xl">
+        <h2 class="font-title text-title-lg">เปิดจอสำหรับ staff</h2>
+        <p class="font-body text-body-md text-dark-on-surface-muted mt-sm">ให้ staff เข้าสู่ระบบบนอุปกรณ์นี้ก่อนแสดงผล</p>
+        <form id="cloud-stage-login-form" class="flex flex-col gap-md mt-lg"><label class="font-label text-label-lg">รหัส staff<input name="password" type="password" autocomplete="current-password" required class="w-full mt-sm rounded-sm border border-dark-outline bg-dark-surface px-lg py-md text-dark-on-surface font-body"></label><button type="submit" class="min-h-[52px] rounded bg-primary text-on-primary font-label text-title-md">เปิดจอเวที</button></form>
+        <p id="cloud-stage-error" role="alert" class="font-body text-body-md text-gold-container mt-md"></p>
+      </div>
+      <div id="cloud-stage-live" hidden class="w-full flex-1 flex flex-col items-center pt-xl">
+        <p id="cloud-stage-status" role="status" class="px-lg py-sm rounded-full bg-dark-surface-card/90 font-label text-label-lg">รอผลสุ่มจาก staff</p>
+        <div id="cloud-stage-result" hidden class="parchment-slip rounded-xl px-2xl py-xl mt-lg text-center w-full max-w-[420px]">
+          <p id="cloud-stage-number-label" class="font-label text-label-lg text-light-on-surface-muted">หมายเลขของขวัญที่ได้รับการเรียก</p>
+          <p id="cloud-stage-number" class="font-display text-stage-number text-light-on-surface mt-sm tabular-nums"></p>
+          <p id="cloud-stage-activity" hidden class="font-label text-label-lg text-light-on-surface-muted"></p>
+          <h2 id="cloud-stage-name" class="font-headline text-headline-md text-light-on-surface mt-sm"></h2>
+          <p class="font-body text-body-md text-light-on-surface-muted mt-md">โปรดรอฟัง staff เรียกตามลำดับ</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layered Goblet of Fire Artworks (Smooth Crossfade) -->
+    <div class="absolute inset-0 z-0 pointer-events-none" aria-hidden="true">
+      <img id="stage-bg-idle" src="assets/goblet-idle.png" alt="ถ้วยอัคนีพร้อมสุ่ม" class="stage-bg-layer is-active">
+      <img id="stage-bg-draw" src="assets/goblet-draw.png" alt="ถ้วยอัคนีเปลวไฟสีน้ำเงิน" class="stage-bg-layer">
+      <img id="stage-bg-bonus" src="assets/goblet-bonus.png" alt="ถ้วยอัคนีเปลวไฟสีทองรอบพิเศษ" class="stage-bg-layer">
+      <!-- Top & bottom edge scrims for crisp legibility -->
+      <div class="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-dark-surface/90 via-dark-surface/45 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-dark-surface/95 via-dark-surface/55 to-transparent"></div>
+      <!-- Eruption flash orb -->
+      <div id="goblet-flash" class="goblet-flash"></div>
+    </div>
+
+    <!-- Ambient & Burst Ember Particles -->
+    <canvas id="ember-canvas" class="absolute inset-0 z-[5] pointer-events-none w-full h-full"></canvas>
+
+    <!-- Floating HUD Top Bar -->
+    <header class="relative z-20 flex flex-wrap items-center justify-between gap-md px-xl lg:px-3xl pt-lg lg:pt-xl">
+      <!-- Top-left Live Sync Pill -->
+      <div class="flex flex-wrap items-center gap-md px-lg py-sm rounded-full bg-dark-surface-card/85 backdrop-blur border border-dark-outline-subtle shadow-lg">
+        <div id="stage-fire-icon-wrap" class="flex items-center justify-center w-8 h-8 rounded-full bg-primary/20 text-primary">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+        </div>
+        <h1 class="font-title text-title-md text-dark-on-surface" data-i18n="event_name">
+          งานเลี้ยงปีใหม่สาขา
+        </h1>
+        <span class="h-4 w-px bg-dark-outline-subtle hidden sm:block" aria-hidden="true"></span>
+        <div class="inline-flex items-center gap-sm">
+          <span class="w-2.5 h-2.5 rounded-full bg-success animate-pulse" aria-hidden="true"></span>
+          <span id="stage-live-count" class="font-label text-label-lg text-dark-on-surface tabular-nums">
+            รายชื่อสดพร้อมสุ่ม · 0 คน
+          </span>
+        </div>
+        <button id="stage-refresh-btn" type="button" title="รีเฟรชรายชื่อล่าสุด" class="text-dark-on-surface-muted hover:text-dark-on-surface transition-colors">
+          <span id="stage-refresh-icon" class="material-symbols-outlined text-title-md">refresh</span>
+        </button>
+      </div>
+
+      <!-- Top-right Cluster -->
+      <div class="flex flex-wrap items-center gap-sm">
+        <!-- Name Visibility Status Toggle Pill -->
+        <button id="stage-name-toggle-btn" type="button"
+          class="px-md py-sm rounded-full bg-dark-surface-card/85 backdrop-blur border border-dark-outline-subtle shadow-lg inline-flex items-center gap-xs font-label text-label-md text-dark-on-surface hover:border-primary transition-colors">
+          <span id="stage-name-toggle-icon" class="material-symbols-outlined text-title-md text-success">visibility</span>
+          <span id="stage-name-toggle-label">เปิดแสดงชื่ออยู่</span>
+        </button>
+
+        <!-- Round Indicator -->
+        <div id="stage-round-pill" class="px-lg py-sm rounded-full bg-dark-surface-card/85 backdrop-blur border border-dark-outline-subtle shadow-lg flex items-center gap-sm">
+          <span id="stage-round-dot" class="w-2 h-2 rounded-full bg-primary"></span>
+          <span id="stage-round-text" class="font-title text-title-md text-dark-on-surface tabular-nums">รอบที่ 1</span>
+        </div>
+
+        <!-- Progress Pill -->
+        <div class="flex flex-col gap-xs min-w-[175px] px-lg py-sm rounded-lg bg-dark-surface-card/85 backdrop-blur border border-dark-outline-subtle shadow-lg">
+          <div class="flex items-center justify-between gap-md">
+            <span class="font-label text-label-md text-dark-on-surface-muted">สุ่มแล้ว</span>
+            <span id="stage-progress-text" class="font-label text-label-lg text-dark-on-surface tabular-nums">0 / 0</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-dark-surface overflow-hidden">
+            <div id="stage-progress-bar" class="h-full rounded-full bg-primary transition-all duration-500" style="width:0%"></div>
+          </div>
+        </div>
+
+        <!-- Mini QR Card (opens register link modal) -->
+        <button id="stage-qr-btn" type="button"
+          class="flex items-center gap-sm px-md py-sm rounded-lg bg-dark-surface-card/85 backdrop-blur border border-dark-outline-subtle shadow-lg hover:border-accent-gold transition-colors">
+          <div class="w-8 h-8 rounded-sm bg-light-surface-card p-xs flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 24 24" class="w-full h-full text-light-on-surface" fill="currentColor">
+              <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm10 0h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 3h2v2h-2v-2zm4 0h2v2h-2v-2zm-2-5h2v2h-2v-2zm-2 2h2v2h-2v-2z"></path>
+            </svg>
+          </div>
+          <span class="font-label text-label-md text-dark-on-surface hidden sm:inline">สแกนยืนยัน</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Optional Bonus Banner -->
+    <div id="stage-bonus-banner" hidden class="relative z-20 flex justify-center pt-md px-lg toast-in">
+      <div class="inline-flex items-center gap-md px-2xl py-sm rounded-full bg-accent-gold text-on-accent-gold border-2 border-gold-container shadow-2xl ring-4 ring-accent-gold/30">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings:'FILL' 1;">payments</span>
+        <span class="font-headline text-headline-md">รอบพิเศษ · ซองเงินรางวัล</span>
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+      </div>
+    </div>
+
+    <!-- Centerpiece Dynamic Arena -->
+    <main class="relative z-10 flex-1 flex flex-col items-center justify-start pt-xl lg:pt-2xl pb-lg px-lg lg:px-3xl">
+      <!-- Dynamic SVG curved light trails -->
+      <svg id="stage-trails-svg" viewBox="0 0 1200 420" class="w-full max-w-[1260px] h-[340px] absolute top-sm left-1/2 -translate-x-1/2 pointer-events-none" fill="none" aria-hidden="true"></svg>
+
+      <!-- Idle Prompt -->
+      <button id="stage-idle-prompt" type="button"
+        class="idle-prompt-pill inline-flex items-center gap-md px-2xl py-lg mt-lg rounded-full bg-dark-surface-card/85 backdrop-blur border border-primary/70 ring-4 ring-primary/20 shadow-2xl hover:border-accent-gold transition-colors cursor-pointer">
+        <span class="material-symbols-outlined text-headline-md text-primary" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+        <span id="stage-idle-prompt-text" class="font-headline text-headline-md text-dark-on-surface">
+          พร้อมสุ่ม · กด Space หรือคลิกเพื่อจุดเปลวไฟ
+        </span>
+      </button>
+
+      <!-- Dynamic Slips / Bonus Envelope Container -->
+      <section id="stage-slips-container" aria-label="รายชื่อที่ถูกพ่นออกจากถ้วยอัคนี" class="relative w-full max-w-[1320px] flex justify-center pt-sm"></section>
+    </main>
+
+    <!-- Bottom Slim Translucent Dock -->
+    <footer class="relative z-20 px-xl lg:px-3xl pb-lg lg:pb-xl">
+      <div id="stage-bottom-dock" class="flex flex-wrap items-center justify-between gap-md px-xl py-md rounded-xl bg-dark-surface-card/85 backdrop-blur border border-dark-outline-subtle shadow-lg">
+        <!-- Left: Sequential Distribution Recap -->
+        <div class="flex flex-wrap items-center gap-sm">
+          <span class="font-label text-label-md text-dark-on-surface-muted">คิวที่พ่นแล้ว</span>
+          <div id="stage-recent-chips" class="flex flex-wrap items-center gap-xs"></div>
+        </div>
+
+        <!-- Center: Mode Selector & Shortcuts -->
+        <div class="flex flex-wrap items-center gap-sm">
+          <div class="inline-flex items-center rounded-full bg-dark-surface-elevated border border-dark-outline-subtle p-xs">
+            <button type="button" data-stage-batch="1" class="stage-batch-btn px-sm py-xs rounded-full text-dark-on-surface-muted font-label text-label-sm hover:text-dark-on-surface">1</button>
+            <button type="button" data-stage-batch="3" class="stage-batch-btn px-sm py-xs rounded-full bg-primary text-on-primary font-label text-label-sm">3</button>
+            <button type="button" data-stage-batch="5" class="stage-batch-btn px-sm py-xs rounded-full text-dark-on-surface-muted font-label text-label-sm hover:text-dark-on-surface">5</button>
+          </div>
+          <span class="font-label text-label-sm text-dark-on-surface-muted hidden xl:inline">
+            Space: สุ่ม · V: เปิด/ปิดชื่อ · I: พักจอ · B: รอบพิเศษ · H: ซ่อนเมนู
+          </span>
+        </div>
+
+        <!-- Right: Gold Bonus Countdown / Active Badge -->
+        <button id="stage-bonus-badge-btn" type="button"
+          class="inline-flex items-center gap-sm px-lg py-sm rounded-full bg-accent-gold text-on-accent-gold shadow-md hover:opacity-95 transition-opacity">
+          <span class="material-symbols-outlined text-title-md" style="font-variation-settings:'FILL' 1;">local_fire_department</span>
+          <span id="stage-bonus-badge-text" class="font-label text-label-md tabular-nums">
+            อีก 10 รอบ → เปลวไฟทอง · ซองเงินรางวัลพิเศษ
+          </span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- EDIT PARTICIPANT MODAL (Console)                          -->
+  <!-- ========================================================= -->
+  <div id="edit-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-dark-surface/65 backdrop-blur-sm">
+    <div class="w-full max-w-[440px] bg-light-surface-card rounded-xl border border-light-outline-subtle shadow-2xl p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between">
+        <h3 class="font-title text-title-lg text-light-on-surface">แก้ไขข้อมูลผู้ลงทะเบียน</h3>
+        <button id="edit-modal-close" type="button" class="p-xs rounded-sm text-light-on-surface-muted hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <form id="edit-form" class="flex flex-col gap-md">
+        <input type="hidden" id="edit-entry-id">
+        <div class="grid grid-cols-3 gap-md">
+          <label class="col-span-1 flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface">หมายเลข</span>
+            <input id="edit-number" type="text" maxlength="3" required
+              class="rounded-sm border border-light-outline px-md py-sm font-title text-title-md tabular-nums text-center focus:border-primary focus:ring-2 focus:ring-primary-container">
+          </label>
+          <label class="col-span-2 flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface">ชื่อผู้เข้าร่วม</span>
+            <input id="edit-name" type="text" required
+              class="rounded-sm border border-light-outline px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface">ชั้นปี / กลุ่ม</span>
+            <select id="edit-group" class="rounded-sm border border-light-outline px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container">
+              <option value="ปี 1">ปี 1</option>
+              <option value="ปี 2">ปี 2</option>
+              <option value="ปี 3">ปี 3</option>
+              <option value="ปี 4">ปี 4</option>
+              <option value="อื่น ๆ">อื่น ๆ</option>
+              <option value="อาจารย์/บุคลากร">อาจารย์/บุคลากร</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-md text-light-on-surface">สถานะ</span>
+            <select id="edit-status" class="rounded-sm border border-light-outline px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container">
+              <option value="waiting">รอสุ่ม</option>
+              <option value="drawn">สุ่มแล้ว</option>
+              <option value="duplicate">เลขซ้ำต้องตรวจ</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-md text-light-on-surface">หมายเหตุเพิ่มเติม</span>
+          <input id="edit-note" type="text" class="rounded-sm border border-light-outline px-md py-sm font-body text-body-md focus:border-primary focus:ring-2 focus:ring-primary-container">
+        </label>
+
+        <div class="flex items-center justify-end gap-sm pt-sm">
+          <button id="edit-cancel-btn" type="button" class="px-lg py-sm rounded border border-light-outline text-light-on-surface font-label text-label-md hover:bg-light-surface-subtle">ยกเลิก</button>
+          <button type="submit" class="px-xl py-sm rounded bg-primary text-on-primary font-label text-label-md hover:opacity-95">บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- QR SHARE MODAL (Stage)                                    -->
+  <!-- ========================================================= -->
+  <div id="qr-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-lg bg-dark-surface/75 backdrop-blur-sm">
+    <div class="w-full max-w-[360px] bg-light-surface-card text-light-on-surface rounded-xl p-xl flex flex-col items-center text-center gap-md shadow-2xl">
+      <div class="w-full flex items-center justify-between">
+        <span class="font-title text-title-md">ลิงก์ลงทะเบียนเข้างาน</span>
+        <button id="qr-modal-close" type="button" class="p-xs rounded-sm text-light-on-surface-muted hover:bg-light-surface-subtle">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+      <div class="w-48 h-48 rounded-lg bg-light-surface-subtle border border-light-outline-subtle p-lg flex items-center justify-center">
+        <svg viewBox="0 0 24 24" class="w-full h-full text-light-on-surface" fill="currentColor">
+          <path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm10 0h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h2v2h-2v-2zm-4 3h2v2h-2v-2zm4 0h2v2h-2v-2zm-2-5h2v2h-2v-2zm-2 2h2v2h-2v-2z"></path>
+        </svg>
+      </div>
+      <p class="font-body text-body-md text-light-on-surface-muted">
+        QR ตัวอย่างยังสแกนไม่ได้ ผู้จัดต้องสร้าง QR จาก URL ลงทะเบียนที่ตรวจสอบแล้วก่อนใช้งาน
+      </p>
+      <button type="button" data-goto="register" id="qr-open-register-btn"
+        class="w-full py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+        เปิดหน้าลงทะเบียนผู้เข้าร่วม
+      </button>
+    </div>
+  </div>
+
+
+  <!-- ========================================================= -->
+  <!-- FLOATING VIEW SWITCHER BAR                                -->
+  <!-- ========================================================= -->
+  <nav class="view-switcher-wrap fixed bottom-4 left-1/2 -translate-x-1/2 z-40" aria-label="สลับหน้าจอในระบบ">
+    <div class="view-switcher-pill flex items-center gap-xs p-xs rounded-full bg-dark-surface/90 border border-dark-outline-subtle shadow-2xl">
+      <button type="button" data-goto="register" class="nav-pill inline-flex items-center gap-xs px-md py-sm rounded-full font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-md">smartphone</span>
+        <span>ลงทะเบียน</span>
+      </button>
+      <button type="button" data-goto="console" class="nav-pill inline-flex items-center gap-xs px-md py-sm rounded-full font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-md">dashboard</span>
+        <span>แผงควบคุม</span>
+      </button>
+      <button type="button" data-goto="stage" class="nav-pill inline-flex items-center gap-xs px-md py-sm rounded-full font-label text-label-md text-dark-on-surface-muted hover:text-dark-on-surface transition-colors">
+        <span class="material-symbols-outlined text-title-md">local_fire_department</span>
+        <span>เวทีถ้วยอัคนี</span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-root" class="fixed top-20 right-6 z-50 flex flex-col gap-sm pointer-events-none"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
