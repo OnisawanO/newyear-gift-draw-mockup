@@ -266,7 +266,7 @@ export function createRegisterController({
         showReceipt(savedReceipt);
         windowObj?.scrollTo?.(0, 0);
       } catch (err) {
-        giftError(err.message);
+        giftError(err.code ? err.message : 'เชื่อมต่อระบบไม่ได้ หากส่งข้อมูลไปแล้วให้เชื่อมต่ออีกครั้งและกดยืนยันซ้ำด้วยหมายเลขและรหัสเดิม หรือติดต่อ staff');
       } finally {
         button.disabled = false;
       }
